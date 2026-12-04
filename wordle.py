@@ -18,9 +18,6 @@ def get_AI_guess(guesses: list[str], feedback: list[str], secret_words: list, va
     '''
     ### BEGIN SOLUTION
     return "HELLO"
-    
-    
-    ### END SOLUTION 
 
 def get_visual_feedback(feedback: str) -> str:
     """Convert letter-based feedback into colored square indicators.
@@ -107,7 +104,8 @@ class WordleGame:
                 guess = input(prompt).strip().upper()
             else:
                 guess = get_AI_guess(self.guesses, self.feedback, self.secret_words, self.valid_guesses)
-                time.sleep(0.1)
+                if not self.suppress_output:
+                    time.sleep(0.1)
 
             if len(guess) != 5:
                 if not self.suppress_output:
